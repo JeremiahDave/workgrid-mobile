@@ -1,4 +1,4 @@
-import { completionPercent, filterTaskTitles, nextTaskStatus, nextWorkStatus } from '../src/domain';
+import { completionPercent, filterTaskTitles, formatDate, nextTaskStatus, nextWorkStatus } from '../src/domain';
 
 describe('WorkGrid workflow helpers', () => {
   it('moves tile work through the configured three states', () => {
@@ -16,6 +16,12 @@ describe('WorkGrid workflow helpers', () => {
   it('calculates progress safely for empty workspaces', () => {
     expect(completionPercent(3, 4)).toBe(75);
     expect(completionPercent(0, 0)).toBe(0);
+  });
+
+  it('formats valid dates and rejects invalid ones', () => {
+    const result = formatDate('2026-12-25');
+    expect(result).not.toBe('Invalid date');
+    expect(formatDate('not-a-date')).toBe('Invalid date');
   });
 
   it('filters task titles without case sensitivity', () => {

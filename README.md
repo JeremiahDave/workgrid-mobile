@@ -27,11 +27,33 @@ React Native app built with Expo. It uses the existing WorkGrid API and PostgreS
 
 | Member | Assigned task | Agreed date | Merged date | Evidence (commit / PR) |
 |---|---|---|---|---|
-| Member 1 | Memoized TaskRow + Empty components; component tests | Week 16 | Week 16 | `src/components/TaskRow.tsx`, `src/components/Empty.tsx`, `__tests__/TaskRow.test.tsx` |
-| Member 2 | Domain helpers + domain tests | Week 15 | Week 15 | `src/domain.ts`, `__tests__/domain.test.ts` |
-| Member 3 | App shell, API integration, device camera, README | Week 15 | Week 16 | `App.tsx`, `README.md` |
+| Jeremiah Dave R. Lomongo (Leader) | App shell, API integration, device camera, README | Week 15 | Week 16 | `App.tsx`, `README.md` |
+| Cris Jan L. Amparo | Memoized TaskRow + Empty components; component tests | Week 16 | Week 16 | `src/components/TaskRow.tsx`, `src/components/Empty.tsx`, `__tests__/TaskRow.test.tsx` |
+| Cris Jan L. Amparo | Domain helpers + domain tests | Week 15 | Week 16 | `src/domain.ts`, `__tests__/domain.test.ts` |
 
 Update this table as work is completed; the group leader uses it plus GitHub contributor history when rating members on Form B.
+
+## How to contribute (for team members)
+
+1. Make sure git is set up and remote origin points to the team repo:
+   ```
+   git remote -v
+   git remote set-url origin https://github.com/<your-user>/workgrid-mobile.git
+   ```
+2. Create a feature branch:
+   ```
+   git checkout -b feature/<short-description>
+   ```
+3. Make your changes, then commit under **your own** GitHub account:
+   ```
+   git add .
+   git commit -m "feat: <short description>"
+   ```
+4. Push the branch and open a PR:
+   ```
+   git push -u origin feature/<short-description>
+   ```
+5. Review and merge the PR on GitHub. Each member must have their own commits visible in the contributor history (Insights → Contributors) to evidence their work on Form B.
 
 ## Final recording checklist
 

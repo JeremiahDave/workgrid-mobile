@@ -21,3 +21,9 @@ export function filterTaskTitles<T extends { title: string }>(items: T[], query:
   const normalized = query.trim().toLocaleLowerCase();
   return normalized ? items.filter((item) => item.title.toLocaleLowerCase().includes(normalized)) : items;
 }
+
+export function formatDate(input: string | number | Date): string {
+  const date = input instanceof Date ? input : new Date(input);
+  if (Number.isNaN(date.getTime())) return 'Invalid date';
+  return date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+}
