@@ -4,8 +4,11 @@ const { withAndroidManifest } = require('expo/config-plugins');
 module.exports = function withCleartextTraffic(config) {
   return withAndroidManifest(config, (config) => {
     const manifest = config.modResults;
-    const application = manifest['application'][0];
-    application.usesCleartextTraffic = 'true';
+    const applications = manifest.application || (manifest.manifest && manifest.manifest.application);
+    if (!applications || !applications.length) return config;
+    const application = applications[0];
+    application.$ = application.$ || {};
+    application.$['android:usesCleartextTraffic'] = 'true';
     return config;
   });
 };
